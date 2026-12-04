@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /brochure.html
+Disallow: /404.html
+
+Sitemap: https://www.amautadivinomaestro.edu.pe/sitemap.xml

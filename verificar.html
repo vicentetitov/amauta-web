@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificar certificado | Amauta Divino Maestro</title>
+<meta name="description" content="Verifique en línea la autenticidad de los certificados emitidos por el Instituto de Alta Formación Técnica Superior Amauta Divino Maestro. Escanee el QR o ingrese el código único.">
+<meta name="theme-color" content="#5E1212">
+<link rel="canonical" href="verificar.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verificar certificado | Amauta Divino Maestro">
+<meta property="og:description" content="Consulta oficial del estado de certificados: vigente, anulado o no encontrado.">
+<meta property="og:image" content="assets/img/logo.svg">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/verificacion.css">
+</head>
+<body>
+<a class="saltar" href="#main">Saltar al contenido</a>
+<main id="main">
+
+  <section class="page-hero">
+    <div class="hero__bg"><span class="orbe orbe--1"></span><span class="orbe orbe--2"></span></div>
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span>/</span><span>Verificar certificado</span></nav>
+      <h1>Verificación de certificados</h1>
+      <p>Confirme en línea la autenticidad y vigencia de un documento emitido por nuestra institución.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div id="aviso-demo"></div>
+
+      <div class="verificar-grid">
+        <div class="verificar-panel" data-anim>
+          <h2>Consulta por código único</h2>
+          <p>Ingrese el código que figura en el certificado o escanee el código QR con la cámara de su dispositivo.</p>
+
+          <form class="verificar-form" id="form-verificar" novalidate>
+            <div class="campo" id="campo-codigo">
+              <label for="codigo">Código del certificado</label>
+              <div class="codigo-caja">
+                <input class="input" id="codigo" name="codigo" type="text" inputmode="text" autocomplete="off"
+                  spellcheck="false" maxlength="120" placeholder="Ej.: AMD-2026-000001"
+                  aria-describedby="codigo-ayuda codigo-error" required>
+                <button class="btn btn--marca" type="submit" id="btn-consultar">Consultar</button>
+              </div>
+              <p id="codigo-ayuda" style="font-size:var(--t-xs);color:var(--ink-4)">
+                Formato: AMD-AÑO-NÚMERO. También puede pegar el enlace completo del QR.
+              </p>
+              <p class="campo__error" id="codigo-error" role="alert"></p>
+            </div>
+
+            <div class="verificar-acciones">
+              <button class="btn btn--linea" type="button" id="btn-escanear">📷 Escanear código QR</button>
+              <button class="btn btn--linea" type="button" id="btn-limpiar">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="verificar-nota mt-6">
+            <span aria-hidden="true">🔒</span>
+            <span>La consulta es pública y gratuita. Por protección de datos personales, el resultado <strong>no muestra DNI, teléfonos ni direcciones</strong> del titular.</span>
+          </div>
+
+          <div id="resultado" class="resultado" aria-live="polite" tabindex="-1"></div>
+        </div>
+
+        <aside class="verificar-info">
+          <div class="tarjeta" data-anim>
+            <h3>¿Cómo funciona?</h3>
+            <ol class="pasos-verificar">
+              <li>Ubique el código único impreso en el certificado (debajo del QR).</li>
+              <li>Escríbalo en el buscador o escanee el QR con la cámara.</li>
+              <li>Revise el estado: vigente, anulado o no encontrado.</li>
+              <li>Si lo necesita, imprima la constancia de verificación.</li>
+            </ol>
+          </div>
+
+          <div class="tarjeta" data-anim>
+            <h3>¿Qué información se muestra?</h3>
+            <ul class="lista-check" style="margin-top:.6rem">
+              <li>Código único del certificado.</li>
+              <li>Nombre del titular.</li>
+              <li>Tipo y programa o curso.</li>
+              <li>Fechas y horas académicas registradas.</li>
+              <li>Estado actual del documento.</li>
+            </ul>
+          </div>
+
+          <div class="tarjeta" data-anim>
+            <h3>Recomendaciones</h3>
+            <p style="font-size:var(--t-sm);color:var(--ink-3);line-height:1.6">
+              Un certificado sin código de verificación, con datos alterados o que no figure en este sistema
+              <strong>no debe ser aceptado</strong> como documento institucional. Ante cualquier duda,
+              comuníquese con la oficina de informes antes de tomar una decisión.
+            </p>
+            <div class="mt-4" style="font-size:var(--t-sm);color:var(--ink-3);line-height:1.7">
+              <div>📞 <a href="tel:+51979314788">979 314 788</a></div>
+              <div>✉️ <a href="mailto:informes@amautadivinomaestro.edu.pe">informes@amautadivinomaestro.edu.pe</a></div>
+              <div>📍 Calle Santa Sora S/N, Espinar — Cusco</div>
+            </div>
+            <a class="btn btn--linea btn--sm mt-4" href="contacto.html">Ir a contacto</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lector de QR -->
+<div class="modal-qr" id="modal-qr" hidden role="dialog" aria-modal="true" aria-labelledby="qr-titulo">
+  <div class="modal-qr__caja">
+    <div class="modal-qr__cab">
+      <h3 id="qr-titulo">Escanear código QR</h3>
+      <button class="modal-qr__cerrar" type="button" id="qr-cerrar" aria-label="Cerrar lector">✕</button>
+    </div>
+    <div class="modal-qr__cuerpo">
+      <div id="lector-qr"></div>
+      <p class="modal-qr__estado" id="qr-estado">Solicitando permiso para usar la cámara…</p>
+      <p class="modal-qr__nota">La cámara se utiliza únicamente para leer el código y no se graba ni se envía imagen alguna.</p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/vendor/html5-qrcode.min.js"></script>
+<script src="assets/vendor/supabase.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/verificar.js"></script>
+</body>
+</html>

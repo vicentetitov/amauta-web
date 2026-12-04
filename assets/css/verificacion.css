@@ -1,0 +1,110 @@
+/* ==========================================================================
+   verificacion.css — Portal público de verificación de certificados
+   ========================================================================== */
+.verificar-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:start}
+.verificar-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(1.5rem,3vw,2.4rem);box-shadow:var(--sh-md)}
+.verificar-panel h2{font-size:var(--t-xl);margin-bottom:.5rem}
+.verificar-panel > p{font-size:var(--t-sm);color:var(--ink-3)}
+.verificar-form{display:grid;gap:1rem;margin-top:1.4rem}
+.verificar-form label{font-size:var(--t-sm);font-weight:700;color:var(--ink)}
+.codigo-caja{display:flex;gap:.6rem;flex-wrap:wrap}
+.codigo-caja .input{flex:1;min-width:220px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
+.verificar-acciones{display:flex;gap:.6rem;flex-wrap:wrap}
+.verificar-acciones .btn{flex:1;min-width:160px}
+.verificar-nota{display:flex;gap:.6rem;align-items:flex-start;padding:.9rem 1rem;border-radius:var(--r-sm);background:var(--brand-50);border-left:3px solid var(--brand-600);font-size:var(--t-xs);color:var(--ink-3);line-height:1.55}
+.verificar-info{display:grid;gap:1rem}
+.verificar-info .tarjeta{padding:1.4rem}
+.verificar-info h3{font-size:var(--t-lg);margin-bottom:.6rem}
+.pasos-verificar{display:grid;gap:.75rem;counter-reset:vpaso;margin-top:.4rem}
+.pasos-verificar li{display:flex;gap:.7rem;font-size:var(--t-sm);color:var(--ink-3);line-height:1.5;counter-increment:vpaso}
+.pasos-verificar li::before{content:counter(vpaso);flex-shrink:0;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--brand-800);color:var(--gold-400);font-size:.72rem;font-weight:800;margin-top:.1rem}
+
+/* Resultados */
+.resultado{margin-top:1.6rem;border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden;display:none}
+.resultado.es-visible{display:block;animation:aparecer .35s var(--e-out)}
+@keyframes aparecer{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.resultado__cab{display:flex;gap:1rem;align-items:center;padding:1.3rem 1.5rem;color:#fff}
+.resultado__cab h3{color:#fff;font-size:var(--t-lg);margin:0}
+.resultado__cab p{font-size:var(--t-xs);color:rgba(255,255,255,.82);margin:.15rem 0 0}
+.resultado__icono{width:52px;height:52px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:1.5rem}
+.resultado--valido .resultado__cab{background:linear-gradient(130deg,#1F5B44,#2E7D5B)}
+.resultado--anulado .resultado__cab{background:linear-gradient(130deg,#7A1717,#A32626)}
+.resultado--no .resultado__cab{background:linear-gradient(130deg,#6B4E12,#9C7614)}
+.resultado--error .resultado__cab{background:linear-gradient(130deg,#3B2F31,#5E1212)}
+.resultado__cuerpo{padding:1.5rem;background:var(--surface)}
+.resultado__alerta{display:flex;gap:.7rem;padding:.9rem 1rem;border-radius:var(--r-sm);font-size:var(--t-sm);line-height:1.55;margin-bottom:1.2rem}
+.resultado--valido .resultado__alerta{background:#E8F5EF;border-left:4px solid #2E7D5B;color:#1F5B44}
+.resultado--anulado .resultado__alerta{background:#FBEAEA;border-left:4px solid #A32626;color:#7A1717}
+.resultado--no .resultado__alerta{background:var(--gold-50);border-left:4px solid var(--gold-500);color:var(--gold-800)}
+.resultado--error .resultado__alerta{background:var(--brand-50);border-left:4px solid var(--brand-600);color:var(--brand-800)}
+.detalle-cert{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.5rem;margin:0}
+.detalle-cert div{border-bottom:1px dashed var(--line);padding-bottom:.55rem}
+.detalle-cert dt{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4);font-weight:700;margin-bottom:.18rem}
+.detalle-cert dd{font-size:var(--t-sm);color:var(--ink);margin:0;font-weight:600;overflow-wrap:anywhere}
+.detalle-cert .ancho{grid-column:1/-1}
+.resultado__pie{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.resultado__pie small{font-size:var(--t-xs);color:var(--ink-4)}
+.sello-valido{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:var(--r-full);background:#E8F5EF;color:#1F5B44;font-size:var(--t-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sello-anulado{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:var(--r-full);background:#FBEAEA;color:#A32626;font-size:var(--t-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+
+/* Aviso demo */
+.aviso-demo{display:flex;gap:.8rem;align-items:flex-start;padding:1rem 1.2rem;border-radius:var(--r-md);background:#FFF8E1;border:1px dashed var(--gold-500);font-size:var(--t-sm);line-height:1.55;margin-bottom:1.5rem}
+.aviso-demo strong{color:var(--gold-800)}
+.aviso-demo code,.aviso-demo .chip{background:#fff;border:1px solid var(--gold-200);border-radius:4px;padding:.05rem .4rem;font-size:.85em;cursor:pointer}
+
+/* Modal QR */
+.modal-qr{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(20,10,12,.7);padding:1rem}
+.modal-qr[hidden]{display:none}
+.modal-qr__caja{width:min(520px,100%);background:var(--surface);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-xl)}
+.modal-qr__cab{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;background:var(--brand-900);color:#fff}
+.modal-qr__cab h3{color:#fff;font-size:var(--t-base);margin:0}
+.modal-qr__cerrar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1rem}
+.modal-qr__cerrar:hover{background:rgba(255,255,255,.28)}
+.modal-qr__cuerpo{padding:1.2rem}
+#lector-qr{width:100%;border-radius:var(--r-sm);overflow:hidden;background:#111;min-height:240px}
+#lector-qr video{width:100%!important;height:auto!important;border-radius:var(--r-sm)}
+.modal-qr__estado{font-size:var(--t-sm);color:var(--ink-3);line-height:1.5;margin-top:.9rem;min-height:2.6em}
+.modal-qr__nota{font-size:var(--t-xs);color:var(--ink-4);margin-top:.4rem}
+
+/* Impresión de constancia */
+@media print{
+  @page{size:A4 portrait;margin:16mm}
+  body{background:#fff!important}
+  body > *:not(#main){display:none!important}
+  #main{display:block!important}
+  #main .page-hero,
+  #aviso-demo,
+  #main .verificar-info,
+  #main .verificar-panel > h2,
+  #main .verificar-panel > p,
+  #main .verificar-form,
+  #main .verificar-nota,
+  #main .resultado__pie .btn,
+  #main .resultado__pie .no-print{display:none!important}
+  #main .seccion{padding:0!important}
+  #main .seccion > .contenedor{max-width:none!important;padding:0!important}
+  .verificar-grid{display:block!important}
+  .verificar-panel{border:0!important;box-shadow:none!important;padding:0!important}
+  .resultado{display:block!important;border:1px solid #999;margin:0!important}
+  .resultado__cab{background:#fff!important;color:#111!important;border-bottom:2px solid #7A1717}
+  .resultado__cab h3,.resultado__cab p{color:#111!important}
+  .resultado__icono{display:none}
+  .detalle-cert dd{color:#111}
+  .sello-valido,.sello-anulado{border:1px solid #333}
+  #constancia-encabezado{display:block!important;text-align:center;margin-bottom:8mm;border-bottom:2px solid #7A1717;padding-bottom:4mm}
+  #constancia-encabezado img{width:22mm;height:auto;margin:0 auto 3mm}
+  #constancia-encabezado h2{color:#7A1717;font-family:Georgia,serif;font-size:16pt;margin:0}
+  #constancia-encabezado p{font-size:9pt;color:#444;margin:2mm 0 0}
+}
+#constancia-encabezado{display:none}
+@media(max-width:900px){
+  .verificar-grid{grid-template-columns:1fr}
+  .verificar-info{order:-1}
+}
+@media(max-width:560px){
+  .detalle-cert{grid-template-columns:1fr}
+  .verificar-acciones .btn{flex:auto;width:100%}
+}
+
+.aviso-demo .chip{border:0;cursor:pointer;font-family:inherit}
+@media print{.toast{display:none!important}}

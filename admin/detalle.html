@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle del certificado | Panel administrativo ADM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5E1212">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-pagina="detalle">
+
+<div class="admin-app">
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+  <div class="admin-contenido">
+    <header class="admin-topbar" id="admin-topbar"></header>
+    <main class="admin-main" id="admin-main">
+
+      <div class="admin-cabecera">
+        <div>
+          <h2 id="detalle-titulo">Detalle del certificado</h2>
+          <p id="detalle-sub">Cargando información…</p>
+        </div>
+        <div class="admin-acciones">
+          <a class="btn btn--linea btn--sm" href="certificados.html">← Volver al listado</a>
+          <a class="btn btn--linea btn--sm" id="link-editar" href="certificado.html" hidden>Editar</a>
+          <button class="btn btn--marca btn--sm" type="button" id="btn-imprimir" disabled>Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="auth-alerta auth-alerta--error" id="detalle-alerta" role="alert"></div>
+
+      <div class="detalle-grid" id="detalle-contenido" hidden>
+        <div>
+          <section class="panel" style="margin:0">
+            <div class="preview-barra">
+              <div>
+                <strong style="font-size:.82rem;color:var(--ink)">Vista previa de la plantilla</strong>
+                <div id="preview-dim" style="font-size:.68rem;color:var(--ink-4);margin-top:.1rem">A4 vertical</div>
+              </div>
+              <div class="preview-opciones">
+                <label for="papel">Papel</label>
+                <select id="papel">
+                  <option value="a4">A4 (210 × 297 mm)</option>
+                  <option value="carta">Carta (216 × 279 mm)</option>
+                </select>
+                <label for="orientacion">Orientación</label>
+                <select id="orientacion">
+                  <option value="vertical">Vertical</option>
+                  <option value="horizontal">Horizontal</option>
+                </select>
+              </div>
+            </div>
+            <div class="preview-lienzo" id="preview-lienzo">
+              <div class="preview-marco" id="preview-marco">
+                <div class="plantilla" id="plantilla-vista"></div>
+              </div>
+            </div>
+            <div class="preview-nota" id="preview-nota">
+              La vista es aproximada. Para obtener el PDF, pulse <strong>Imprimir / PDF</strong> y elija
+              «Guardar como PDF» en el diálogo del navegador. Verifique el tamaño de papel y la orientación antes de imprimir.
+              <span id="aviso-firmas" hidden><br><strong style="color:#A32626">No hay firmas autorizadas configuradas.</strong>
+              Complete <code>certificados.firmas</code> en <code>assets/js/config.js</code> antes de imprimir un documento oficial.</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__cab">
+              <div>
+                <h3>Datos registrados</h3>
+                <p>Información interna del certificado. El DNI no se muestra en la consulta pública.</p>
+              </div>
+            </div>
+            <div class="panel__cuerpo">
+              <dl class="form-lectura" id="detalle-datos"></dl>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__cab">
+              <div>
+                <h3>Historial de cambios</h3>
+                <p>Registro de auditoría del documento. No puede editarse ni eliminarse.</p>
+              </div>
+            </div>
+            <div class="panel__cuerpo">
+              <ul class="timeline" id="detalle-historial"></ul>
+            </div>
+          </section>
+        </div>
+
+        <aside class="detalle-lateral">
+          <div class="panel">
+            <div class="panel__cab"><h3>Código QR</h3></div>
+            <div class="panel__cuerpo">
+              <div class="qr-caja">
+                <div id="qr-certificado"></div>
+                <span class="celda-codigo" id="qr-codigo">—</span>
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center">
+                  <button class="btn btn--linea btn--sm" type="button" id="btn-descargar-qr">Descargar QR</button>
+                  <button class="btn btn--linea btn--sm" type="button" id="btn-copiar-enlace">Copiar enlace</button>
+                </div>
+                <a class="btn btn--marca btn--sm" id="link-verificar" href="../verificar.html" target="_blank" rel="noopener">Abrir verificación</a>
+              </div>
+              <p style="font-size:.7rem;color:var(--ink-4);line-height:1.5;margin-top:.7rem">
+                El QR dirige al portal público de verificación. Imprímalo sin recortar para que pueda leerse correctamente.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__cab"><h3>Estado y responsables</h3></div>
+            <div class="panel__cuerpo">
+              <div style="margin-bottom:.5rem" id="chip-estado"></div>
+              <div class="info-linea"><span>Registrado por</span><strong id="info-creado-por">—</strong></div>
+              <div class="info-linea"><span>Fecha de registro</span><strong id="info-creado-en">—</strong></div>
+              <div class="info-linea"><span>Última actualización</span><strong id="info-actualizado">—</strong></div>
+              <div id="bloque-anulado" hidden>
+                <div class="info-linea"><span>Anulado por</span><strong id="info-anulado-por">—</strong></div>
+                <div class="info-linea"><span>Fecha de anulación</span><strong id="info-anulado-en">—</strong></div>
+                <div class="info-linea"><span>Motivo</span><strong id="info-motivo">—</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-anular" hidden>
+            <div class="panel__cab"><h3>Anular certificado</h3></div>
+            <div class="panel__cuerpo">
+              <p style="font-size:.74rem;color:var(--ink-3);line-height:1.55">
+                Si detecta un error o una emisión indebida, puede anular el documento. La anulación es lógica:
+                el registro y su historial se conservan y la consulta pública mostrará el estado ANULADO.
+              </p>
+              <button class="btn btn--peligro btn--sm" type="button" id="btn-abrir-anular" style="margin-top:.75rem;width:100%">
+                Anular certificado
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="admin-velo" id="admin-velo"></div>
+
+<div id="plantilla-impresion" aria-hidden="true"></div>
+
+<div class="modal" id="modal-anular" hidden>
+  <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="anular-titulo">
+    <div class="modal__cab">
+      <h3 id="anular-titulo">Anular certificado</h3>
+      <button class="modal__cerrar" type="button" id="anular-cerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="form-anular">
+      <div class="modal__cuerpo">
+        <p>El certificado <strong id="anular-codigo">—</strong> dejará de tener validez institucional. La anulación es lógica: el registro y su historial se conservan y la consulta pública mostrará el estado <strong>ANULADO</strong>.</p>
+        <div class="campo" id="campo-anular-motivo">
+          <label for="anular-motivo">Motivo de la anulación <span>*</span></label>
+          <textarea class="textarea" id="anular-motivo" maxlength="500" placeholder="Describa el motivo (mínimo 5 caracteres)"></textarea>
+          <span class="campo__error">Indique un motivo de al menos 5 caracteres.</span>
+        </div>
+      </div>
+      <div class="modal__pie">
+        <button class="btn btn--linea btn--sm" type="button" id="anular-cancelar">Cancelar</button>
+        <button class="btn btn--marca btn--sm" type="submit" id="anular-confirmar">Confirmar anulación</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style id="estilo-pagina"></style>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/vendor/qrcode.min.js"></script>
+<script src="../assets/js/admin-detalle.js"></script>
+</body>
+</html>

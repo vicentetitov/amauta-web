@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen | Panel administrativo ADM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5E1212">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-pagina="inicio">
+
+<div class="admin-app">
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+  <div class="admin-contenido">
+    <header class="admin-topbar" id="admin-topbar"></header>
+    <main class="admin-main" id="admin-main">
+
+      <div class="admin-cabecera">
+        <div>
+          <h2>Resumen general</h2>
+          <p id="admin-bienvenida">Cargando información de la sesión…</p>
+        </div>
+        <div class="admin-acciones">
+          <a class="btn btn--marca btn--sm" href="certificado.html">Nuevo certificado</a>
+          <a class="btn btn--linea btn--sm" href="certificados.html">Ver certificados</a>
+        </div>
+      </div>
+
+      <div class="kpis" id="admin-kpis">
+        <div class="kpi"><div class="kpi__etq">Total registrados</div><strong>—</strong><small>Cargando…</small></div>
+        <div class="kpi"><div class="kpi__etq">Vigentes</div><strong>—</strong><small>Cargando…</small></div>
+        <div class="kpi"><div class="kpi__etq">Anulados</div><strong>—</strong><small>Cargando…</small></div>
+        <div class="kpi"><div class="kpi__etq">Emitidos este mes</div><strong>—</strong><small>Cargando…</small></div>
+      </div>
+
+      <section class="panel">
+        <div class="panel__cab">
+          <div>
+            <h3>Últimos certificados registrados</h3>
+            <p>Registros más recientes del sistema.</p>
+          </div>
+          <a class="btn btn--linea btn--sm" href="certificados.html">Ver todos</a>
+        </div>
+        <div class="panel__cuerpo panel__cuerpo--sin" id="admin-recientes">
+          <div class="tabla-vacia">Cargando certificados…</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__cab">
+          <div>
+            <h3>Accesos rápidos</h3>
+            <p>Operaciones frecuentes del sistema.</p>
+          </div>
+        </div>
+        <div class="panel__cuerpo">
+          <div class="accesos-admin">
+            <a class="acceso-admin" href="certificado.html"><strong>Registrar certificado</strong><span>Emitir un nuevo documento con código único y QR.</span></a>
+            <a class="acceso-admin" href="certificados.html?estado=vigente"><strong>Consultar vigentes</strong><span>Buscar certificados activos por titular, código o programa.</span></a>
+            <a class="acceso-admin" href="certificados.html?estado=anulado"><strong>Certificados anulados</strong><span>Revisar documentos sin validez y su motivo de anulación.</span></a>
+            <a class="acceso-admin" href="../verificar.html" target="_blank" rel="noopener"><strong>Portal de verificación</strong><span>Abrir la consulta pública que usan empleadores y terceros.</span></a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="admin-velo" id="admin-velo"></div>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-dashboard.js"></script>
+</body>
+</html>

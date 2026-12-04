@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brochure Web | Amauta Divino Maestro</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BROCHURE WEB — Amauta Divino Maestro
+   Diseño interactivo y responsivo (Mobile First)
+   ============================================================ */
+:root{
+  --brand-950:#3A0A0A; --brand-900:#4C0E0E; --brand-800:#5E1212;
+  --brand-700:#7A1717; --brand-600:#8E1C1C;
+  --gold-800:#7A5A0C; --gold-700:#9C7614; --gold-600:#B8912A;
+  --gold-500:#C9A227; --gold-400:#D9B84C; --gold-100:#F8F0D6;
+  --ink:#1B1214; --ink-2:#3B2F31; --ink-3:#6C5C5E;
+  --line:#E8D8D8; --surface:#FFFFFF; --surface-2:#FBF6F5;
+  --font-title:"Playfair Display",Georgia,serif;
+  --font-text:"Inter",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font-text);
+  color:var(--ink-2);
+  background:#E5E5E5;
+  line-height:1.6;
+  padding:20px 0;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Barra de acciones (solo pantalla, no se imprime) */
+.acciones{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--brand-900);
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+  flex-wrap:wrap;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+  margin-bottom:20px;
+}
+.acciones strong{font-size:.9rem}
+.acciones .botones{display:flex;gap:8px;flex-wrap:wrap}
+.acciones button, .acciones a{
+  padding:10px 18px;
+  border-radius:6px;
+  font-size:.85rem;
+  font-weight:600;
+  border:0;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:transform .15s;
+}
+.acciones .btn-pdf{background:var(--gold-500);color:#2A1F04}
+.acciones .btn-pdf:hover{transform:translateY(-2px);background:var(--gold-400)}
+.acciones .btn-volver{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.acciones .btn-volver:hover{background:rgba(255,255,255,.25)}
+
+/* Contenedor principal (hoja simulada) */
+.hoja{
+  width:100%;
+  max-width:210mm;
+  background:var(--surface);
+  margin:0 auto 30px;
+  border-radius:8px;
+  box-shadow:0 4px 24px rgba(0,0,0,.12);
+  overflow:hidden;
+}
+
+/* ====== PORTADA (Header) ====== */
+.portada{
+  background:linear-gradient(155deg,var(--brand-950),var(--brand-800) 55%,var(--brand-600));
+  color:#fff;
+  padding:40px 20px;
+  position:relative;
+  text-align:center;
+}
+.portada::after{
+  content:"";position:absolute;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,39,.35),transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.portada__logo{
+  width:80px;height:80px;object-fit:contain;background:#fff;
+  border-radius:14px;padding:8px;margin:0 auto 20px;display:block;
+}
+.portada__eyebrow{
+  display:inline-block;padding:.4rem 1rem;border-radius:99px;
+  background:rgba(201,162,39,.2);border:1px solid rgba(201,162,39,.5);
+  color:var(--gold-400);font-size:.7rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;margin-bottom:15px;
+}
+.portada__icono{font-size:4rem;line-height:1;margin-bottom:10px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+.portada h1{font-family:var(--font-title);font-size:2.4rem;font-weight:800;line-height:1.1;margin-bottom:10px}
+.portada h1 em{display:block;font-style:normal;color:var(--gold-400);font-size:.45em;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:10px}
+.portada__slogan{font-size:1.1rem;color:rgba(255,255,255,.9);font-style:italic;margin-bottom:20px}
+.portada__stat{
+  display:inline-block;background:rgba(255,255,255,.1);padding:12px 20px;
+  border-radius:8px;border:1px dashed rgba(201,162,39,.5);font-weight:600;font-size:.95rem;
+}
+
+/* ====== CONTENIDO ====== */
+.contenido{padding:30px 20px}
+.seccion-brochure{margin-bottom:35px}
+.seccion-brochure h2{
+  font-family:var(--font-title);color:var(--brand-800);font-size:1.5rem;
+  font-weight:800;margin-bottom:15px;position:relative;padding-left:16px;line-height:1.2;
+}
+.seccion-brochure h2::before{
+  content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:2px;
+  background:linear-gradient(to bottom,var(--brand-700),var(--gold-500));
+}
+.seccion-brochure p{font-size:.95rem;color:var(--ink-2);line-height:1.7;text-align:justify}
+
+/* Grid de especificaciones */
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+.spec{padding:14px;background:var(--surface-2);border-left:4px solid var(--brand-700);border-radius:8px}
+.spec strong{display:block;font-size:.65rem;color:var(--brand-700);text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:4px}
+.spec span{font-size:.9rem;color:var(--ink);font-weight:600;line-height:1.4}
+
+/* Listas con check */
+.lista-check{list-style:none;display:grid;gap:12px}
+.lista-check li{display:flex;gap:12px;font-size:.92rem;color:var(--ink-2);line-height:1.5;align-items:flex-start}
+.lista-check li::before{
+  content:"✓";flex-shrink:0;width:22px;height:22px;display:grid;place-items:center;
+  border-radius:50%;background:var(--gold-100);color:var(--gold-800);font-weight:800;font-size:.75rem;margin-top:2px;
+}
+
+/* Plan de estudios */
+.plan-grid{display:grid;grid-template-columns:1fr;gap:15px}
+.plan-semestre{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.plan-semestre__header{
+  background:var(--brand-800);color:#fff;padding:10px 15px;
+  font-family:var(--font-title);font-weight:700;font-size:1.1rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.plan-semestre__header span{background:var(--gold-500);color:#2A1F04;padding:2px 10px;border-radius:4px;font-size:.75rem;font-weight:800;letter-spacing:.05em}
+.plan-semestre__cursos{padding:15px;list-style:none;display:grid;gap:6px}
+.plan-semestre__cursos li{font-size:.85rem;color:var(--ink-2);position:relative;padding-left:15px;line-height:1.4}
+.plan-semestre__cursos li::before{content:"•";position:absolute;left:0;color:var(--gold-600);font-weight:bold}
+
+/* Campo laboral (Íconos / Grid) */
+.campo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campo-item{
+  background:var(--surface-2);padding:14px;border-radius:8px;text-align:center;
+  font-size:.85rem;font-weight:600;color:var(--brand-800);
+  display:flex;align-items:center;justify-content:center;border:1px solid var(--line);
+}
+
+/* ====== CONTACTO / CTA ====== */
+.contacto-box{
+  background:linear-gradient(135deg,var(--brand-900),var(--brand-700));
+  color:#fff;padding:25px 20px;border-radius:12px;text-align:center;
+}
+.contacto-box h3{font-family:var(--font-title);font-size:1.4rem;margin-bottom:10px;color:#fff}
+.contacto-box p{font-size:.9rem;color:rgba(255,255,255,.9);margin-bottom:20px}
+.contacto-grid{display:grid;grid-template-columns:1fr;gap:15px;margin-bottom:20px}
+.contacto-grid div{font-size:.9rem;color:#fff}
+.contacto-grid strong{display:block;color:var(--gold-400);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.cta-brochure{
+  display:inline-block;width:100%;padding:16px;background:var(--gold-500);color:#2A1F04;
+  border-radius:8px;font-weight:800;font-size:1rem;text-decoration:none;transition:background .2s;
+}
+.cta-brochure:hover{background:var(--gold-400)}
+
+.pie-brochure{
+  text-align:center;font-size:.75rem;color:var(--ink-3);padding:20px;
+  border-top:1px solid var(--line);background:var(--surface-2);
+}
+
+/* === RESPONSIVE (Desktop) === */
+@media(min-width:768px){
+  .portada{padding:60px 40px}
+  .portada h1{font-size:3rem}
+  .portada__icono{font-size:5rem}
+  .contenido{padding:40px}
+  .specs{grid-template-columns:1fr 1fr 1fr 1fr}
+  .plan-grid{grid-template-columns:1fr 1fr}
+  .campo-grid{grid-template-columns:1fr 1fr 1fr}
+  .contacto-grid{grid-template-columns:1fr 1fr}
+}
+
+/* === PRINT (Impresión en PDF) === */
+@media print{
+  body{background:#fff;padding:0}
+  .acciones{display:none !important}
+  .hoja{box-shadow:none;margin:0;border-radius:0;max-width:100%}
+  .portada{padding:30mm 20mm;page-break-after:always}
+  .contenido{padding:20mm}
+  .seccion-brochure{page-break-inside:avoid}
+  .plan-semestre{page-break-inside:avoid}
+  .contacto-box{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- Barra superior (solo pantalla) -->
+<div class="acciones">
+  <div>
+    <strong>Brochure Web Interactivo</strong>
+    <div style="font-size:.75rem;opacity:.75;margin-top:2px">Usa <kbd style="background:rgba(255,255,255,.2);padding:2px 6px;border-radius:3px">Ctrl+P</kbd> para guardar en PDF</div>
+  </div>
+  <div class="botones">
+    <a href="programas.html" class="btn-volver">← Volver a carreras</a>
+    <button type="button" class="btn-pdf" onclick="window.print()">⬇ Guardar como PDF</button>
+  </div>
+</div>
+
+<div id="brochure"></div>
+
+<script src="assets/js/config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CONFIG;
+  var cont = document.getElementById('brochure');
+  var barra = document.querySelector('.acciones');
+
+  if (!C || !C.institucion || !C.programas) {
+    cont.innerHTML = '<div style="text-align:center;padding:50px;"><h1>Error al cargar</h1><a href="index.html">Volver al inicio</a></div>';
+    return;
+  }
+
+  var I = C.institucion;
+  var params = new URLSearchParams(location.search);
+  var id = params.get('carrera');
+  var prog = C.programas.find(function (p) { return p.id === id; });
+
+  if (!prog) {
+    cont.innerHTML = '<div style="text-align:center;padding:50px;"><h1>Carrera no encontrada</h1><a href="programas.html">Volver a programas</a></div>';
+    barra.style.display = 'none';
+    return;
+  }
+
+  document.title = prog.nombre + ' | Amauta Divino Maestro';
+
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function listaCheck(items) { return '<ul class="lista-check">' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }
+
+  var html = '<div class="hoja">';
+
+  // 1. PORTADA
+  html += 
+    '<header class="portada">' +
+      '<img class="portada__logo" src="' + esc(I.logo) + '" alt="Logo" onerror="this.style.display=\'none\'">' +
+      '<span class="portada__eyebrow">Programa de Estudios</span>' +
+      '<div class="portada__icono">' + esc(prog.icono) + '</div>' +
+      '<h1>' + esc(prog.nombre) + '<em>' + esc(prog.grado) + '</em></h1>' +
+      '<p class="portada__slogan">' + esc(prog.slogan || '') + '</p>' +
+      '<div class="portada__stat">⭐ ' + esc(prog.stats || '9 de cada 10 de nuestros egresados trabajan') + '</div>' +
+    '</header>';
+
+  // 2. CONTENIDO
+  html += '<div class="contenido">';
+
+  // ¿Por qué estudiar?
+  html += 
+    '<div class="seccion-brochure">' +
+      '<h2>¿Por qué estudiar ' + esc(prog.nombre) + '?</h2>' +
+      '<p>' + esc(prog.presentacion || prog.desc) + '</p>' +
+    '</div>';
+
+  // Specs
+  html += 
+    '<div class="specs">' +
+      '<div class="spec"><strong>Duración</strong><span>3 años (6 semestres)</span></div>' +
+      '<div class="spec"><strong>Modalidad</strong><span>' + esc(prog.modalidad) + '</span></div>' +
+      '<div class="spec"><strong>Grado</strong><span>' + esc(prog.grado) + '</span></div>' +
+      '<div class="spec"><strong>Título</strong><span>' + esc(prog.titulo) + '</span></div>' +
+    '</div>';
+
+  // Perfil
+  if (prog.perfil && prog.perfil.length) {
+    html += 
+      '<div class="seccion-brochure">' +
+        '<h2>Perfil del Egresado</h2>' +
+        '<p style="margin-bottom:15px;font-weight:600;">Al culminar la carrera estarás preparado para:</p>' +
+        listaCheck(prog.perfil) +
+      '</div>';
+  }
+
+  // Plan de Estudios
+  if (prog.planEstudios && prog.planEstudios.length) {
+    html += '<div class="seccion-brochure"><h2>Plan de Estudios</h2><div class="plan-grid">';
+    prog.planEstudios.forEach(function(sem) {
+      html += 
+        '<div class="plan-semestre">' +
+          '<div class="plan-semestre__header">Semestre <span>' + esc(sem.semestre) + '</span></div>' +
+          '<ul class="plan-semestre__cursos">' + 
+            sem.cursos.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') + 
+          '</ul>' +
+        '</div>';
+    });
+    html += '</div></div>';
+  }
+
+  // Campo Laboral
+  if (prog.campoLaboral && prog.campoLaboral.length) {
+    html += 
+      '<div class="seccion-brochure">' +
+        '<h2>Campo Laboral</h2>' +
+        '<div class="campo-grid">' +
+          prog.campoLaboral.map(function(c){ return '<div class="campo-item">' + esc(c) + '</div>'; }).join('') +
+        '</div>' +
+      '</div>';
+  }
+
+  // Contacto y CTA (Sin costos)
+  var waLink = 'https://wa.me/' + esc(I.whatsapp) + '?text=' + encodeURIComponent('Hola, deseo información sobre la carrera de ' + prog.nombre + '. ¿Me podrían brindar detalles sobre matrícula, costos y horarios?');
+  
+  html += 
+    '<div class="seccion-brochure">' +
+      '<div class="contacto-box">' +
+        '<h3>¿Listo para dar el siguiente paso?</h3>' +
+        '<p>Comunícate con nuestros asesores para recibir información sobre costos, promociones vigentes, inicio de clases y requisitos de matrícula.</p>' +
+        '<div class="contacto-grid">' +
+          '<div><strong>Dirección</strong>' + esc(I.direccion) + ', ' + esc(I.distrito) + '</div>' +
+          '<div><strong>Teléfono / WhatsApp</strong>' + esc(I.telefono) + '</div>' +
+          '<div><strong>Horario de atención</strong>' + esc(I.dias) + ' (' + esc(I.turnos) + ')</div>' +
+          '<div><strong>Requisitos</strong>DNI, Partida de nacimiento, Certificado de estudios, 04 fotos.</div>' +
+        '</div>' +
+        '<a class="cta-brochure" href="' + waLink + '" target="_blank" rel="noopener">📱 Solicitar informes por WhatsApp</a>' +
+      '</div>' +
+    '</div>';
+
+  html += '</div>'; // Fin contenido
+
+  html += 
+    '<div class="pie-brochure">' +
+      '<strong>' + esc(I.nombreLargo) + '</strong><br>' +
+      esc(I.resolucion) + '<br>' +
+      'www.amautadivinomaestro.edu.pe' +
+    '</div>';
+
+  html += '</div>'; // Fin hoja
+
+  cont.innerHTML = html;
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usuarios y permisos | Panel administrativo ADM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5E1212">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-pagina="usuarios">
+
+<div class="admin-app">
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+  <div class="admin-contenido">
+    <header class="admin-topbar" id="admin-topbar"></header>
+    <main class="admin-main" id="admin-main">
+
+      <div class="admin-cabecera">
+        <div>
+          <h2>Usuarios y permisos</h2>
+          <p>Administre las cuentas del personal autorizado y sus roles de acceso.</p>
+        </div>
+        <div class="admin-acciones">
+          <button class="btn btn--marca btn--sm" type="button" id="btn-nuevo">Nuevo usuario</button>
+        </div>
+      </div>
+
+      <div class="auth-alerta auth-alerta--error" id="usuarios-alerta" role="alert"></div>
+
+      <section class="panel" style="margin:0">
+        <div class="panel__cab">
+          <div>
+            <h3>Cuentas registradas</h3>
+            <p>Los usuarios no se eliminan. Si se retira a una persona, desactive su cuenta para conservar la auditoría.</p>
+          </div>
+          <span id="usuarios-resumen" class="rol-chip">—</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="tabla-admin">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Creado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-usuarios">
+              <tr><td colspan="5" style="text-align:center;color:var(--ink-4);padding:1.5rem">Cargando usuarios…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="preview-nota">
+          <strong>Administrador:</strong> gestiona usuarios, permisos, anulaciones y configuración general.
+          <strong>Personal autorizado:</strong> registra, consulta, edita certificados, genera QR e imprime; no administra usuarios.
+          Toda operación queda registrada en el historial del certificado.
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="admin-velo" id="admin-velo"></div>
+
+<div class="modal" id="modal-usuario" hidden>
+  <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="nuevo-titulo">
+    <div class="modal__cab">
+      <h3 id="nuevo-titulo">Nuevo usuario</h3>
+      <button class="modal__cerrar" type="button" data-cerrar-usuario aria-label="Cerrar">✕</button>
+    </div>
+    <form id="form-usuario" novalidate>
+      <div class="modal__cuerpo">
+        <p>Se creará una cuenta de acceso al panel. En producción, la cuenta se crea en el servidor con la clave de servicio; nunca desde el navegador.</p>
+
+        <div class="campo" id="campo-nuevo-nombres">
+          <label for="nuevo-nombres">Nombre del usuario <span>*</span></label>
+          <input class="input" id="nuevo-nombres" type="text" maxlength="120" autocomplete="off" placeholder="Nombre y apellidos">
+          <span class="campo__error">Ingrese el nombre del usuario.</span>
+        </div>
+
+        <div class="campo" id="campo-nuevo-email">
+          <label for="nuevo-email">Correo electrónico <span>*</span></label>
+          <input class="input" id="nuevo-email" type="email" maxlength="160" autocomplete="off" placeholder="usuario@institucion.edu.pe">
+          <span class="campo__error">Ingrese un correo válido.</span>
+        </div>
+
+        <div class="campo" id="campo-nuevo-password">
+          <label for="nuevo-password">Contraseña inicial <span>*</span></label>
+          <input class="input" id="nuevo-password" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+          <span class="campo__error">La contraseña debe tener al menos 8 caracteres.</span>
+        </div>
+
+        <div class="campo" id="campo-nuevo-rol">
+          <label for="nuevo-rol">Rol <span>*</span></label>
+          <select class="select" id="nuevo-rol">
+            <option value="personal">Personal autorizado</option>
+            <option value="administrador">Administrador</option>
+          </select>
+          <span class="campo__error">Seleccione un rol.</span>
+        </div>
+
+        <div class="auth-alerta auth-alerta--error" id="usuario-error" role="alert"></div>
+      </div>
+      <div class="modal__pie">
+        <button class="btn btn--linea btn--sm" type="button" data-cerrar-usuario>Cancelar</button>
+        <button class="btn btn--marca btn--sm" type="submit" id="usuario-crear">Crear cuenta</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-editar" hidden>
+  <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="editar-titulo">
+    <div class="modal__cab">
+      <h3 id="editar-titulo">Editar usuario</h3>
+      <button class="modal__cerrar" type="button" data-cerrar-editar aria-label="Cerrar">✕</button>
+    </div>
+    <form id="form-editar" novalidate>
+      <div class="modal__cuerpo">
+        <p id="editar-persona" style="margin-bottom:.8rem">—</p>
+
+        <div class="campo" id="campo-editar-nombres">
+          <label for="editar-nombres">Nombre del usuario <span>*</span></label>
+          <input class="input" id="editar-nombres" type="text" maxlength="120" autocomplete="off">
+          <span class="campo__error">Ingrese el nombre del usuario.</span>
+        </div>
+
+        <div class="campo" id="campo-editar-rol">
+          <label for="editar-rol">Rol</label>
+          <select class="select" id="editar-rol">
+            <option value="personal">Personal autorizado</option>
+            <option value="administrador">Administrador</option>
+          </select>
+        </div>
+
+        <div class="campo" id="campo-editar-activo">
+          <label for="editar-activo">Estado de la cuenta</label>
+          <select class="select" id="editar-activo">
+            <option value="activo">Activa</option>
+            <option value="inactivo">Inactiva</option>
+          </select>
+          <span class="campo__error">Seleccione un estado.</span>
+        </div>
+
+        <p id="editar-nota" style="font-size:.7rem;color:var(--ink-4);line-height:1.5;margin-top:.4rem"></p>
+        <div class="auth-alerta auth-alerta--error" id="editar-error" role="alert"></div>
+      </div>
+      <div class="modal__pie">
+        <button class="btn btn--linea btn--sm" type="button" data-cerrar-editar>Cancelar</button>
+        <button class="btn btn--marca btn--sm" type="submit" id="editar-guardar">Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-usuarios.js"></script>
+</body>
+</html>

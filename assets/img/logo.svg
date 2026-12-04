@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" role="img" aria-label="Escudo Amauta Divino Maestro">
+  <defs>
+    <linearGradient id="escudo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A0A0A"/>
+      <stop offset="0.55" stop-color="#7A1717"/>
+      <stop offset="1" stop-color="#8E1C1C"/>
+    </linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3C766"/>
+      <stop offset="0.5" stop-color="#C9A227"/>
+      <stop offset="1" stop-color="#9C7614"/>
+    </linearGradient>
+  </defs>
+  <path d="M80 6 150 28v68c0 40-31 67-70 78C41 163 10 136 10 96V28Z" fill="url(#escudo)" stroke="url(#oro)" stroke-width="4"/>
+  <path d="M80 20 136 38v57c0 32-24.5 54.5-56 64-31.5-9.5-56-32-56-64V38Z" fill="#fff" opacity=".97"/>
+  <path d="M80 20 136 38v57c0 32-24.5 54.5-56 64" fill="none" stroke="#E7D7A0" stroke-width="1.5" opacity=".8"/>
+  <path d="M80 47l7.6 15.4 17 2.5-12.3 12 2.9 16.9L80 85.8l-15.2 8 2.9-16.9-12.3-12 17-2.5Z" fill="url(#oro)"/>
+  <path d="M46 104h68M54 114h52" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  <text x="80" y="141" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" letter-spacing="1.5" fill="#7A1717">ADM</text>
+  <text x="80" y="155" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6.2" font-weight="700" letter-spacing="1.6" fill="#9C7614">AMAVTA DIVINO MAESTRO</text>
+</svg>

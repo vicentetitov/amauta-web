@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingreso administrativo | Amauta Divino Maestro</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5E1212">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body auth-body" data-auth-pagina="login">
+
+<main class="auth-card">
+  <a class="auth-marca" href="../index.html">
+    <img src="../assets/img/logo.svg" alt="Escudo Amauta Divino Maestro" width="48" height="48">
+    <span><strong>Amauta Divino Maestro</strong><small>Panel de certificados</small></span>
+  </a>
+
+  <h1>Ingreso administrativo</h1>
+  <p>Acceso exclusivo para administradores y personal autorizado del sistema de certificados.</p>
+
+  <div class="auth-alerta" id="auth-alerta"></div>
+
+  <form class="auth-form" id="form-login" novalidate>
+    <div class="campo">
+      <label for="email">Correo electrónico</label>
+      <input class="input" id="email" name="email" type="email" autocomplete="username"
+        inputmode="email" placeholder="usuario@institucion.pe" required>
+    </div>
+    <div class="campo">
+      <label for="password">Contraseña</label>
+      <input class="input" id="password" name="password" type="password" autocomplete="current-password"
+        placeholder="Ingrese su contraseña" required>
+    </div>
+    <button class="btn btn--marca btn--lg btn--bloque" type="submit">Ingresar</button>
+  </form>
+
+  <div class="auth-links">
+    <a href="recuperar.html">¿Olvidó su contraseña?</a>
+    <a href="../verificar.html">Verificar un certificado</a>
+  </div>
+
+  <div class="auth-demo" id="auth-demo" hidden></div>
+
+  <div class="auth-pie">
+    Sesión protegida. No comparta sus credenciales.<br>
+    <a class="auth-volver" href="../index.html">← Volver al sitio institucional</a>
+  </div>
+</main>
+
+<noscript>
+  <p style="position:fixed;bottom:0;left:0;right:0;background:#7A1717;color:#fff;padding:1rem;text-align:center">
+    Este panel requiere JavaScript activado.
+  </p>
+</noscript>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/admin-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Amauta Divino Maestro",
+  "short_name": "Amauta ADM",
+  "description": "Instituto de Alta Formación Técnica Superior",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#7A1717",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

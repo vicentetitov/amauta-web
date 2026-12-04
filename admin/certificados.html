@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificados | Panel administrativo ADM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5E1212">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-pagina="certificados">
+
+<div class="admin-app">
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+  <div class="admin-contenido">
+    <header class="admin-topbar" id="admin-topbar"></header>
+    <main class="admin-main" id="admin-main">
+
+      <div class="admin-cabecera">
+        <div>
+          <h2>Certificados</h2>
+          <p>Consulte, filtre y gestione los certificados registrados. Los documentos anulados conservan su historial y no pueden eliminarse.</p>
+        </div>
+        <div class="admin-acciones">
+          <a class="btn btn--marca btn--sm" href="certificado.html">Nuevo certificado</a>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel__cuerpo">
+          <form class="filtros" id="form-filtros" role="search">
+            <div class="campo campo--buscar">
+              <label for="f-buscar">Buscar</label>
+              <input class="input" id="f-buscar" name="buscar" type="search" autocomplete="off"
+                placeholder="Código, titular, DNI, programa o registro">
+            </div>
+            <div class="campo">
+              <label for="f-estado">Estado</label>
+              <select class="select" id="f-estado" name="estado">
+                <option value="">Todos</option>
+                <option value="vigente">Vigentes</option>
+                <option value="anulado">Anulados</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="f-tipo">Tipo</label>
+              <select class="select" id="f-tipo" name="tipo">
+                <option value="">Todos</option>
+              </select>
+            </div>
+            <div class="campo" style="max-width:120px">
+              <label for="f-limite">Por página</label>
+              <select class="select" id="f-limite" name="limite">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+            <button class="btn btn--linea btn--sm" type="reset" id="f-limpiar" style="min-height:42px">Limpiar</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__cab">
+          <div>
+            <h3>Registros</h3>
+            <p id="f-resumen">Cargando certificados…</p>
+          </div>
+        </div>
+        <div id="admin-tabla" aria-live="polite">
+          <div class="tabla-vacia">Cargando certificados…</div>
+        </div>
+        <div class="paginacion" id="admin-paginacion" hidden>
+          <span id="pag-info"></span>
+          <div class="paginacion__botones">
+            <button class="btn btn--linea btn--sm" type="button" id="pag-anterior">← Anterior</button>
+            <button class="btn btn--linea btn--sm" type="button" id="pag-siguiente">Siguiente →</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="admin-velo" id="admin-velo"></div>
+
+<div class="modal" id="modal-anular" hidden>
+  <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="anular-titulo">
+    <div class="modal__cab">
+      <h3 id="anular-titulo">Anular certificado</h3>
+      <button class="modal__cerrar" type="button" id="anular-cerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="form-anular">
+      <div class="modal__cuerpo">
+        <p>El certificado <strong id="anular-codigo">—</strong> dejará de tener validez institucional. La anulación es lógica: el registro y su historial se conservan y la consulta pública mostrará el estado <strong>ANULADO</strong>.</p>
+        <div class="campo">
+          <label for="anular-motivo">Motivo de la anulación <span>*</span></label>
+          <textarea class="textarea" id="anular-motivo" maxlength="500" placeholder="Describa el motivo (mínimo 5 caracteres)"></textarea>
+          <span class="campo__error">Indique un motivo de al menos 5 caracteres.</span>
+        </div>
+      </div>
+      <div class="modal__pie">
+        <button class="btn btn--linea btn--sm" type="button" id="anular-cancelar">Cancelar</button>
+        <button class="btn btn--marca btn--sm" type="submit" id="anular-confirmar">Confirmar anulación</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-certificados.js"></script>
+</body>
+</html>

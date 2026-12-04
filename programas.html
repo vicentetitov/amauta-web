@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="es" data-tema="claro"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Carreras profesionales | Amauta Divino Maestro</title> <meta name="description" content="Conoce las carreras de Enfermería Técnica, Farmacia Técnica, Administración de Empresas y Contabilidad de Amauta Divino Maestro."> <meta name="theme-color" content="#5E1212"> <link rel="canonical" href="https://www.amautadivinomaestro.edu.pe/programas.html"> <meta property="og:type" content="website"> <meta property="og:locale" content="es_PE"> <meta property="og:site_name" content="Amauta Divino Maestro"> <meta property="og:title" content="Carreras profesionales | Amauta Divino Maestro"> <meta property="og:description" content="Conoce nuestros programas de formación técnica, perfiles profesionales, competencias y planes de estudios."> <meta property="og:url" content="https://www.amautadivinomaestro.edu.pe/programas.html"> <meta property="og:image" content="https://www.amautadivinomaestro.edu.pe/assets/img/logo.svg"> <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> <link rel="stylesheet" href="assets/css/estilos.css"> </head>
+
+<body> <a class="saltar" href="#main">Saltar al contenido</a>
+
+<main id="main">
+
+  <!-- PRESENTACIÓN -->
+
+  <section class="page-hero">
+    <div class="hero__bg">
+      <span class="orbe orbe--1"></span>
+      <span class="orbe orbe--2"></span>
+    </div>
+
+<div class="contenedor">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a href="index.html">Inicio</a>
+    <span>/</span>
+    <span>Carreras</span>
+  </nav>
+
+  <h1>Carreras profesionales</h1>
+  <p>
+    Conoce nuestra propuesta académica, el perfil profesional,
+    las competencias, el campo laboral y el plan de estudios
+    de cada carrera. Duración: 3 años (6 semestres).
+  </p>
+</div>
+
+  </section>
+
+  <!-- LISTADO DE CARRERAS -->
+
+  <section class="seccion">
+    <div class="contenedor" style="max-width:1000px">
+      <div id="lista-programas" aria-live="polite">
+        <div class="aviso">
+          <span aria-hidden="true">ℹ️</span>
+          <p>Cargando información de las carreras...</p>
+        </div>
+      </div>
+
+  <noscript>
+    <div class="aviso">
+      <span aria-hidden="true">ℹ️</span>
+      <p>
+        Active JavaScript para consultar el detalle de las carreras.
+        También puede solicitar información por WhatsApp al
+        979 314 788.
+      </p>
+    </div>
+  </noscript>
+</div>
+
+  </section>
+
+  <!-- FORMULARIO DE PREINSCRIPCIÓN -->
+
+  <section class="seccion seccion--alt" id="registro">
+    <div class="contenedor contenedor--angosto">
+      <div class="tarjeta" style="padding:2.5rem">
+
+    <div class="centrado mb-6">
+      <span class="eyebrow eyebrow--acento">Preinscripción</span>
+      <h2 class="titulo-sec">Regístrate ahora</h2>
+      <p class="lead lead--centrado">
+        Completa el formulario y nos comunicaremos contigo
+        para brindarte información sobre la carrera de tu interés.
+      </p>
+    </div>
+
+    <form class="formulario formulario--2"
+          data-form
+          data-titulo="Preinscripción — Carrera profesional">
+
+      <div class="campo">
+        <label for="c1">
+          Nombres completos <span aria-hidden="true">*</span>
+        </label>
+        <input class="input"
+               id="c1"
+               name="Nombres"
+               required
+               maxlength="150"
+               placeholder="Ej. María Ruiz"
+               autocomplete="name">
+        <span class="campo__error">Ingresa tus nombres completos.</span>
+      </div>
+
+      <div class="campo">
+        <label for="c2">
+          DNI <span aria-hidden="true">*</span>
+        </label>
+        <input class="input"
+               id="c2"
+               name="DNI"
+               required
+               maxlength="8"
+               minlength="8"
+               inputmode="numeric"
+               pattern="[0-9]{8}"
+               placeholder="8 dígitos"
+               autocomplete="off">
+        <span class="campo__error">Ingresa un DNI válido de 8 dígitos.</span>
+      </div>
+
+      <div class="campo">
+        <label for="c3">Correo electrónico</label>
+        <input class="input"
+               id="c3"
+               type="email"
+               name="Correo"
+               maxlength="160"
+               placeholder="tucorreo@ejemplo.com"
+               autocomplete="email">
+        <span class="campo__error">Correo no válido.</span>
+      </div>
+
+      <div class="campo">
+        <label for="c4">
+          Celular <span aria-hidden="true">*</span>
+        </label>
+        <input class="input"
+               id="c4"
+               type="tel"
+               name="Celular"
+               required
+               maxlength="15"
+               inputmode="tel"
+               placeholder="9XXXXXXXX"
+               autocomplete="tel">
+        <span class="campo__error">Ingresa un celular válido.</span>
+      </div>
+
+      <div class="campo campo--ancho">
+        <label for="sel-carrera">
+          Carrera de interés <span aria-hidden="true">*</span>
+        </label>
+        <select class="select"
+                id="sel-carrera"
+                name="Carrera"
+                required>
+          <option value="">Selecciona una carrera...</option>
+        </select>
+        <span class="campo__error">Selecciona una carrera.</span>
+      </div>
+
+      <div class="campo campo--ancho">
+        <label for="c5">Turno preferido</label>
+        <select class="select" id="c5" name="Turno">
+          <option value="Mañana">Mañana</option>
+          <option value="Tarde">Tarde</option>
+          <option value="Noche">Noche</option>
+        </select>
+      </div>
+
+      <div class="campo campo--ancho">
+        <label for="c6">Mensaje</label>
+        <textarea class="textarea"
+                  id="c6"
+                  name="Mensaje"
+                  maxlength="900"
+                  placeholder="Cuéntanos tu consulta..."></textarea>
+      </div>
+
+      <div class="campo campo--ancho">
+        <button class="btn btn--acento btn--lg btn--bloque"
+                type="submit">
+          Enviar por WhatsApp
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+  </section>
+
+</main>
+
+<script src="assets/js/config.js"></script>
+
+<script src="assets/js/layout.js"></script>
+
+<script src="assets/js/main.js"></script>
+
+<script> (function () {   'use strict';    var C = window.CONFIG;   var cont = document.getElementById('lista-programas');   var sel = document.getElementById('sel-carrera');    if (!cont) return;    /* Escapar contenido dinámico antes de insertarlo en HTML. */   function esc(valor) {     return String(valor == null ? '' : valor)       .replace(/&/g, '&amp;')       .replace(/</g, '&lt;')       .replace(/>/g, '&gt;')       .replace(/"/g, '&quot;')       .replace(/'/g, '&#39;');   }    function arreglo(valor) {     return Array.isArray(valor) ? valor : [];   }    function lista(items) {     var elementos = arreglo(items);      if (!elementos.length) {       return '<p>Información en actualización.</p>';     }      return '<ul class="lista-check">' +       elementos.map(function (item) {         return '<li>' + esc(item) + '</li>';       }).join('') +       '</ul>';   }    function mostrarError(mensaje) {     cont.innerHTML =       '<div class="aviso">' +         '<span aria-hidden="true">ℹ️</span>' +         '<p>' + esc(mensaje) + '</p>' +       '</div>';   }    /* Comprobar configuración institucional y programas. */   if (!C || !C.institucion || !Array.isArray(C.programas) || !C.programas.length) {     mostrarError('No se pudo cargar la información de las carreras. Comuníquese con la institución para recibir orientación.');     return;   }    var whatsapp = String(C.institucion.whatsapp || '').replace(/\D/g, '');   var waBase = whatsapp.length >= 10     ? 'https://wa.me/' + whatsapp + '?text='     : '';    function enlaceWhatsApp(nombre) {     if (!waBase) return 'contacto.html';      var mensaje = 'Hola, deseo información sobre la carrera de ' + nombre + '.';      return waBase + encodeURIComponent(mensaje);   }    /* Construcción de las tarjetas de carreras. */   var programasValidos = C.programas.filter(function (p) {     return p &&       typeof p.id === 'string' &&       typeof p.nombre === 'string' &&       p.id.trim() !== '' &&       p.nombre.trim() !== '';   });    if (!programasValidos.length) {     mostrarError('No hay información de carreras disponible en este momento.');     return;   }    cont.innerHTML = programasValidos.map(function (p) {     var plan = arreglo(p.planEstudios).map(function (semestre) {       if (!semestre) return '';        var cursos = arreglo(semestre.cursos);        return (         '<div class="programa-detalle__sem">' +           '<h5>Semestre ' + esc(semestre.semestre) + '</h5>' +           '<ul>' +             cursos.map(function (curso) {               return '<li>' + esc(curso) + '</li>';             }).join('') +           '</ul>' +         '</div>'       );     }).join('');      var campos = arreglo(p.campoLaboral).map(function (campo) {       return '<span class="chip">' + esc(campo) + '</span>';     }).join('');      var wa = enlaceWhatsApp(p.nombre);     var waExterno = wa.indexOf('https://wa.me/') === 0;      return (       '<article class="programa-detalle" id="' + esc(p.id) + '">' +          '<div class="programa-detalle__resumen">' +            '<div class="programa-detalle__icono" aria-hidden="true">' +             esc(p.icono || '🎓') +           '</div>' +            '<div class="programa-detalle__info">' +             '<span class="programa-detalle__tag">' +               esc(p.modalidad || 'Presencial') + ' · 3 años' +             '</span>' +             '<h3>' + esc(p.nombre) + '</h3>' +             '<p>' + esc(p.desc) + '</p>' +           '</div>' +            '<button class="programa-detalle__toggle" ' +                   'data-target="' + esc(p.id) + '" ' +                   'type="button" ' +                   'aria-expanded="false" ' +                   'aria-controls="panel-' + esc(p.id) + '">' +             'Ver detalles ▾' +           '</button>' +          '</div>' +          '<div class="programa-detalle__panel" id="panel-' + esc(p.id) + '">' +           '<div class="programa-detalle__panel-inner">' +              '<div class="programa-detalle__seccion">' +               '<h4>Presentación de la carrera</h4>' +               '<p>' + esc(p.presentacion) + '</p>' +             '</div>' +              '<div class="programa-detalle__specs">' +               '<div>' +                 '<strong>Duración</strong>' +                 '3 años (6 semestres)' +               '</div>' +               '<div>' +                 '<strong>Modalidad</strong>' +                 esc(p.modalidad || 'Presencial') +               '</div>' +               '<div>' +                 '<strong>Título profesional</strong>' +                 esc(p.titulo) +                 ' a nombre de la Nación' +               '</div>' +             '</div>' +              '<div class="programa-detalle__grid">' +               '<div class="programa-detalle__seccion">' +                 '<h4>Perfil profesional</h4>' +                 lista(p.perfil) +               '</div>' +               '<div class="programa-detalle__seccion">' +                 '<h4>Competencias</h4>' +                 lista(p.competencias) +               '</div>' +             '</div>' +              '<div class="programa-detalle__seccion">' +               '<h4>Campo laboral</h4>' +               '<div class="programa-detalle__chips">' +                 campos +               '</div>' +             '</div>' +              '<div class="programa-detalle__seccion">' +               '<h4>Plan de estudios</h4>' +               '<div class="programa-detalle__plan">' +                 (plan || '<p>Plan de estudios en actualización.</p>') +               '</div>' +             '</div>' +              '<div class="programa-detalle__seccion">' +               '<h4>Información de admisión</h4>' +               '<p>' +                 'Conoce los requisitos, las vacantes y las etapas ' +                 'del proceso de admisión para iniciar tu formación profesional.' +               '</p>' +               '<div class="hero__acc mt-6">' +                 '<a class="btn btn--marca btn--sm" href="admision.html#proceso">' +                   'Consultar requisitos de admisión' +                 '</a>' +                 '<a class="btn btn--linea btn--sm" href="' + esc(wa) + '"' +                   (waExterno ? ' target="_blank" rel="noopener noreferrer"' : '') +                   '>Consultar por WhatsApp</a>' +               '</div>' +             '</div>' +              '<div class="programa-detalle__acciones">' +               '<a class="btn btn--marca" href="brochure.html?carrera=' +                 encodeURIComponent(p.id) +                 '" target="_blank" rel="noopener noreferrer">' +                 '🌐 Ver brochure web' +               '</a>' +               '<a class="btn btn--acento" href="#registro" data-elegir="' +                 esc(p.nombre) + '">' +                 'Preinscribirme' +               '</a>' +             '</div>' +              '<p class="mt-6" style="font-size:var(--t-xs);color:var(--ink-4)">' +               'El brochure web puede guardarse como PDF desde el navegador ' +               'con la opción «Guardar como PDF».' +             '</p>' +            '</div>' +         '</div>' +        '</article>'     );   }).join('');    /* Cargar carreras en el formulario. */   if (sel) {     sel.innerHTML =       '<option value="">Selecciona una carrera...</option>' +       programasValidos.map(function (p) {         return '<option value="' + esc(p.nombre) + '">' +           esc(p.nombre) +         '</option>';       }).join('');   }    /* Abrir y cerrar detalles de las carreras. */   function abrir(btn) {     if (!btn) return;      var targetId = btn.dataset.target;     var panel = document.getElementById('panel-' + targetId);     var card = btn.closest('.programa-detalle');      if (!panel || !card) return;      var wasOpen = panel.classList.contains('es-abierto');      document.querySelectorAll('.programa-detalle__panel').forEach(function (p) {       p.classList.remove('es-abierto');       p.style.maxHeight = '0px';     });      document.querySelectorAll('.programa-detalle__toggle').forEach(function (b) {       b.setAttribute('aria-expanded', 'false');       b.textContent = 'Ver detalles ▾';     });      document.querySelectorAll('.programa-detalle').forEach(function (c) {       c.classList.remove('es-abierto');     });      if (!wasOpen) {       card.classList.add('es-abierto');       panel.classList.add('es-abierto');       panel.style.maxHeight = panel.scrollHeight + 'px';        btn.setAttribute('aria-expanded', 'true');       btn.textContent = 'Ocultar detalles ▴';        setTimeout(function () {         if (panel.classList.contains('es-abierto')) {           panel.style.maxHeight = 'none';         }       }, 460);     }   }    document.querySelectorAll('.programa-detalle__toggle').forEach(function (btn) {     btn.addEventListener('click', function () {       abrir(btn);     });   });    /* Seleccionar carrera desde el botón Preinscribirme. */   document.querySelectorAll('[data-elegir]').forEach(function (a) {     a.addEventListener('click', function (e) {       e.preventDefault();        if (sel) {         sel.value = a.dataset.elegir;       }        var form = document.getElementById('registro');        if (form) {         setTimeout(function () {           form.scrollIntoView({             behavior: 'smooth',             block: 'start'           });         }, 50);       }     });   });    /* Abrir automáticamente la carrera indicada en la URL. */   function abrirDesdeHash() {     if (!location.hash) return;      var id = decodeURIComponent(location.hash.substring(1));     var card = document.getElementById(id);      if (card && card.classList.contains('programa-detalle')) {       var btn = card.querySelector('.programa-detalle__toggle');        if (btn) abrir(btn);        setTimeout(function () {         card.scrollIntoView({           behavior: 'smooth',           block: 'start'         });       }, 200);     }   }    window.addEventListener('hashchange', abrirDesdeHash);   abrirDesdeHash();  })(); </script>
+
+</body> </html>

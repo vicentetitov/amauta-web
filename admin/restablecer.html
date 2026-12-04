@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nueva contraseña | Amauta Divino Maestro</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5E1212">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body auth-body" data-auth-pagina="restablecer">
+
+<main class="auth-card">
+  <a class="auth-marca" href="../index.html">
+    <img src="../assets/img/logo.svg" alt="Escudo Amauta Divino Maestro" width="48" height="48">
+    <span><strong>Amauta Divino Maestro</strong><small>Panel de certificados</small></span>
+  </a>
+
+  <h1>Definir nueva contraseña</h1>
+  <p>Elija una contraseña de al menos 8 caracteres. No reutilice contraseñas de otros servicios.</p>
+
+  <div class="auth-alerta" id="auth-alerta"></div>
+
+  <form class="auth-form" id="form-restablecer" novalidate>
+    <div class="campo">
+      <label for="password">Nueva contraseña</label>
+      <input class="input" id="password" name="password" type="password" autocomplete="new-password"
+        placeholder="Mínimo 8 caracteres" minlength="8" required>
+    </div>
+    <div class="campo">
+      <label for="password2">Confirmar contraseña</label>
+      <input class="input" id="password2" name="password2" type="password" autocomplete="new-password"
+        placeholder="Repita la contraseña" minlength="8" required>
+    </div>
+    <button class="btn btn--marca btn--lg btn--bloque" type="submit">Guardar contraseña</button>
+  </form>
+
+  <div class="auth-links">
+    <a href="login.html">← Volver al ingreso</a>
+    <a href="recuperar.html" id="auth-recuperar" hidden>Solicitar otro enlace</a>
+  </div>
+
+  <div class="auth-pie">
+    El enlace de recuperación es personal y de un solo uso.<br>
+    <a class="auth-volver" href="../index.html">← Volver al sitio institucional</a>
+  </div>
+</main>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/admin-auth.js"></script>
+</body>
+</html>
